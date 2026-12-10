@@ -43,8 +43,8 @@ jobs:
           python -m pytest
       - name: Lint (ruff)
         run: |
-          pip install ruff
-          ruff backend/
+          python -m pip install ruff==0.12.11
+          python -m ruff check backend/
 
   frontend:
     name: Frontend (Vite + React)
@@ -54,7 +54,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: '24.x'
       - name: Install bun
         uses: oven-sh/setup-bun@v1
         with:

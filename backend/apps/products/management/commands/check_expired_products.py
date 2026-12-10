@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 from apps.products.models import Product, GRACE_PERIOD_HOURS
-from apps.users.models import User, NotificationPreference
+from apps.users.models import NotificationPreference
 
 
 class Command(BaseCommand):
