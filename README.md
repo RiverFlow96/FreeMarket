@@ -1,51 +1,29 @@
-# Ecommerce Backend
+# FreeMarket
 
-Django REST API backend para el proyecto Ecommerce.
+Proyecto de portafolio que conecta un escaparate de marketplace en React y TypeScript con una API REST en Django.
 
-## Estructura del Proyecto
+[Abrir la demo](https://freemarket-7vy.pages.dev/home/) · [Ver el catálogo](https://freemarket-7vy.pages.dev/products)
 
-```
-Ecommerce/
-├── backend/                 # Proyecto Django
-│   ├── apps/               # Aplicaciones Django
-│   │   ├── users/          # Gestión de usuarios
-│   │   ├── categories/    # Categorías de productos
-│   │   └── products/      # Gestión de productos
-│   ├── config/             # Configuración del proyecto
-│   │   ├── settings.py    # Configuración principal
-│   │   ├── urls.py       # URLs principales
-│   │   ├── wsgi.py       # WSGI
-│   │   └── asgi.py      # ASGI
-│   ├── manage.py          # Utilidad CLI de Django
-│   └── db.sqlite3        # Base de datos
-├── frontend/              # Aplicación frontend (React)
-├── .venv/               # Entorno virtual
-└── README.md           # Este archivo
-```
+La demo permite recorrer el escaparate. Si no aparecen productos, el catálogo desplegado no tiene artículos visibles en ese momento; no es un inventario comercial.
 
-## Requisitos
+## Arquitectura
 
-- Python 3.12+
-- Django 6.0+
-- Django REST Framework
-- django-cors-headers
+- [`frontend/`](frontend/): interfaz React, TypeScript y Vite. La compilación ejecuta TypeScript y Vite; Vitest cubre las pruebas del frontend.
+- [`backend/`](backend/): API REST con Django y Django REST Framework, con aplicaciones para usuarios, categorías y productos.
 
-## Instalación
+## Desarrollo del frontend
 
-1. Crear y activar el entorno virtual:
+Desde la raíz del repositorio:
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-# o
-.venv\Scripts\activate   # Windows
+cd frontend
+npm install
+npm run dev
 ```
 
-2. Instalar dependencias:
-```bash
-pip install -r backend/requeriments.txt
-```
+Usa `npm run build` para compilar y `npm run test:run` para ejecutar Vitest. Para instalar las dependencias del backend, usa Python 3.12 o posterior y el archivo [`backend/requirements.txt`](backend/requirements.txt); configura el entorno antes de ejecutar las migraciones.
 
-## Uso
+## Comandos del backend
 
 Todos los comandos deben ejecutarse desde la carpeta `backend/`:
 
