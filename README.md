@@ -1,10 +1,12 @@
 # FreeMarket
 
+**Español** · [English](README.en.md)
+
 Proyecto de portafolio que conecta un escaparate de marketplace en React y TypeScript con una API REST en Django.
 
-[Abrir la demo](https://freemarket-7vy.pages.dev/home/) · [Ver el catálogo](https://freemarket-7vy.pages.dev/products)
+[Abrir la demo](https://freemarket.riverflow.dpdns.org/demo) · [Ver el catálogo](https://freemarket.riverflow.dpdns.org/products)
 
-La demo permite recorrer el escaparate. Si no aparecen productos, el catálogo desplegado no tiene artículos visibles en ese momento; no es un inventario comercial.
+La demo permite buscar, ordenar y guardar seis productos ficticios en memoria. El catálogo de ejemplo también aparece cuando no hay publicaciones disponibles. Los productos de ejemplo nunca se envían a la API.
 
 ## Arquitectura
 

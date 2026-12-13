@@ -1,3 +1,4 @@
+import DemoCatalog from "./DemoCatalog";
 import { getApiUrl, getMediaUrl } from "@/utils/apiUrl";
 import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -158,7 +159,7 @@ export function Home() {
                 </span>
                 <span className="w-1 h-1 rounded-full bg-primary/50" />
                 <span className="text-sm text-muted-foreground">
-                  Comunidad activa
+                  Compra y venta
                 </span>
               </div>
             </div>
@@ -180,6 +181,7 @@ export function Home() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
+            <Button asChild size="lg" variant="outline"><Link to="/demo">Demo en inglés</Link></Button>
             {isAuthenticated ? (
               <Button
                 size="lg"
@@ -322,6 +324,8 @@ export function Home() {
         </section>
       )}
 
+      {!loading && !recentProducts.length && <DemoCatalog />}
+
       {loading && (
         <section className="py-16 sm:py-24 bg-background">
           <div className="container mx-auto px-4">
@@ -354,10 +358,10 @@ export function Home() {
                   <Package className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="font-heading font-semibold text-lg mb-2 text-card-foreground group-hover:text-primary transition-colors">
-                  Miles de productos
+                  Búsqueda por categoría
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Encuentra lo que buscas entre miles de productos disponibles
+                  Filtra el catálogo por nombre, categoría y precio
                 </p>
               </div>
             </ScrollFade>
@@ -368,7 +372,7 @@ export function Home() {
                   <Users className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="font-heading font-semibold text-lg mb-2 text-card-foreground group-hover:text-primary transition-colors">
-                  Comunidad activa
+                  Compra y venta
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Conecta con vendedores y compradores de confianza
@@ -382,10 +386,10 @@ export function Home() {
                   <Shield className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="font-heading font-semibold text-lg mb-2 text-card-foreground group-hover:text-primary transition-colors">
-                  Transacciones seguras
+                  Ficha de producto
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Compra y vende con la tranquilidad de estar protegido
+                  Consulta fotos, precios y detalles de cada artículo
                 </p>
               </div>
             </ScrollFade>

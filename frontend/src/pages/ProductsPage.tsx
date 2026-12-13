@@ -1,3 +1,4 @@
+import DemoCatalog from "./DemoCatalog";
 import { getApiUrl, getMediaUrl } from "@/utils/apiUrl";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
@@ -30,7 +31,6 @@ import {
   X,
   Search,
   ShoppingBag,
-  Package,
   PanelLeftClose,
   PanelLeft,
 } from "lucide-react";
@@ -434,6 +434,16 @@ export default function ProductsPage() {
     return count;
   }, [query, selectedCategory, priceRange, maxPrice]);
 
+  if (!loading && !query && !products.length) {
+    return (
+      <main className="container mx-auto py-6">
+        <Link className="mx-4 underline" to="/home">Volver al inicio</Link>
+        {error && <ErrorState message={error} onRetry={() => fetchProducts("")} />}
+        <DemoCatalog />
+      </main>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur py-3">
@@ -546,11 +556,6 @@ export default function ProductsPage() {
                     label: "Limpiar búsqueda",
                     onClick: clearFilters,
                   }}
-                />
-              ) : products.length === 0 ? (
-                <EmptyState
-                  icon={Package}
-                  title="No hay productos disponibles"
                 />
               ) : (
                 <EmptyState

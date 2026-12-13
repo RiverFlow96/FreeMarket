@@ -1,3 +1,4 @@
+import DemoCatalog from "../pages/DemoCatalog";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Home } from "../pages/Home";
@@ -263,6 +264,7 @@ export default function Router() {
         <Routes>
           <Route path="/" element={<Navigate to={"home/"} replace />} />
 
+          <Route path="/demo" element={<Layout><main><DemoCatalog /></main></Layout>} />
           <Route path="/home" element={<PageTransition><Home /></PageTransition>} />
           <Route path="/products" element={<Layout><PageTransition><ProductsPage /></PageTransition></Layout>} />
           <Route path="/products/:id" element={<Layout><PageTransition><ProductDetail /></PageTransition></Layout>} />
